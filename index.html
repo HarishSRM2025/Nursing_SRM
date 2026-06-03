@@ -1,0 +1,3862 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM College of Nursing</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.css">
+  <style>
+   :root {
+  --primary: #4b2e83;          /* Main SRM Purple */
+  --primary-dark: #2f1b5c;     /* Dark Purple */
+  --primary-light: #6b4fa3;    /* Light Purple */
+
+  --accent: #0f8ca6;           /* Teal Blue */
+  --accent-light: #39b6c9;     /* Light Teal */
+  --accent-dark: #0a6678;      /* Dark Teal */
+
+  --teal: #0f8ca6;
+  --teal-light: #39b6c9;
+
+  --white: #ffffff;
+  --off-white: #f8f6fc;        /* Soft Lavender White */
+  --light-gray: #ebe7f4;       /* Light Purple Tint */
+
+  --gray: #7c7692;
+  --dark-gray: #40375a;
+
+  --text: #2f1b5c;             /* Primary Text */
+  --text-light: #5f5578;
+
+  --nav-height: 80px;
+  --nav-bg: rgba(47, 27, 92, 0.97);
+
+  --shadow-sm: 0 2px 12px rgba(75, 46, 131, 0.08);
+  --shadow-md: 0 8px 32px rgba(75, 46, 131, 0.14);
+  --shadow-lg: 0 20px 60px rgba(75, 46, 131, 0.18);
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  --font-display: 'Nunito', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  --section-pad: 100px 0;
+}
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--off-white);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--primary);
+      border-radius: 3px;
+    }
+
+    /* ─── TOP BAR ─── */
+    #topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1001;
+      background: var(--primary-dark);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      height: 38px;
+      font-size: 12.5px;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .topbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      gap: 20px;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .topbar-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: rgba(255,255,255,0.68);
+      text-decoration: none;
+      font-size: 12px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .topbar-item i {
+      color: var(--accent-light);
+      font-size: 11px;
+    }
+
+    .topbar-item:hover {
+      color: var(--accent-light);
+    }
+
+    .topbar-divider {
+      width: 1px;
+      height: 14px;
+      background: rgba(255,255,255,0.15);
+    }
+
+    .topbar-notice {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(32, 192, 232, 0.12);
+      border: 1px solid rgba(32, 192, 232, 0.25);
+      border-radius: 50px;
+      padding: 2px 12px;
+      color: var(--accent-light);
+      font-size: 11.5px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .topbar-notice i {
+      font-size: 10px;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .topbar-social {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .topbar-social a {
+      width: 24px;
+      height: 24px;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.07);
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .topbar-social a:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      #topbar { display: none; }
+    }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed;
+      top: 38px;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      transition: var(--transition);
+    }
+
+    #navbar.scrolled {
+      top: 0;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+      height: 68px;
+    }
+
+    .nav-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+
+    .nav-logo-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--white);
+      box-shadow: 0 4px 15px rgba(232, 160, 32, 0.35);
+    }
+
+    .nav-logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .nav-logo-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+    }
+
+    .nav-logo-sub {
+      font-size: 10px;
+      color: var(--accent-light);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+
+    .nav-menu>li {
+      position: relative;
+    }
+
+    .nav-menu>li>a {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-menu>li>a:hover,
+    .nav-menu>li:hover>a {
+      color: var(--accent-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-menu>li>a .fa-chevron-down {
+      font-size: 9px;
+      transition: transform 0.3s;
+    }
+
+    .nav-menu>li:hover>a .fa-chevron-down {
+      transform: rotate(180deg);
+    }
+
+    /* Dropdown */
+    .dropdown {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 0;
+      min-width: 230px;
+      background: #fff;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--light-gray);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: var(--transition);
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .nav-menu>li:hover .dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown a {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      color: var(--text);
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: var(--transition);
+      border-left: 3px solid transparent;
+    }
+
+    .dropdown a i {
+      width: 16px;
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .dropdown a:hover {
+      background: var(--off-white);
+      border-left-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: var(--white) !important;
+      border-radius: 8px !important;
+      font-weight: 600 !important;
+      padding: 9px 18px !important;
+      box-shadow: 0 3px 12px rgba(232, 160, 32, 0.3);
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(232, 160, 32, 0.4) !important;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: white;
+      font-size: 22px;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── Hero Swiper ── */
+    .hero-swiper {
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+    }
+
+    .hero-swiper .swiper-slide {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-slide-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.06);
+      transition: transform 7s ease;
+    }
+
+    .swiper-slide-active .hero-slide-img {
+      transform: scale(1);
+    }
+
+    .hero-slide-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(5, 18, 40, 0.88) 0%,
+        rgba(10, 26, 64, 0.72) 55%,
+        rgba(5, 18, 40, 0.40) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero-slide-content {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding: calc(var(--nav-height) + 58px) 28px 80px;
+      max-width: 1400px;
+      margin: 0 auto;
+      left: 0;
+      right: 0;
+    }
+
+    .hero-slide-text {
+      max-width: 680px;
+    }
+
+    .hero-slide-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(76, 203, 235, 0.18);
+      border: 1px solid rgba(32, 192, 232, 0.4);
+      color: var(--accent-light);
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.2s, transform 0.6s ease 0.2s;
+    }
+
+    .swiper-slide-active .hero-slide-tag {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.8vw, 66px);
+      color: var(--white);
+      line-height: 1.1;
+      font-weight: 900;
+      margin-bottom: 20px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease 0.35s, transform 0.7s ease 0.35s;
+    }
+
+    .hero-slide-title em {
+      font-style: normal;
+      color: var(--accent-light);
+      display: block;
+    }
+
+    .swiper-slide-active .hero-slide-title {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-slide-desc {
+      font-size: 17px;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 36px;
+      max-width: 520px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.5s, transform 0.6s ease 0.5s;
+    }
+
+    .swiper-slide-active .hero-slide-desc {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero-slide-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease 0.65s, transform 0.6s ease 0.65s;
+    }
+
+    .swiper-slide-active .hero-slide-btns {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero swiper nav */
+    #hero .swiper-button-prev,
+    #hero .swiper-button-next {
+      width: 50px;
+      height: 50px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      top: 50%;
+      transition: var(--transition);
+      z-index: 10;
+    }
+
+    #hero .swiper-button-prev:hover,
+    #hero .swiper-button-next:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    #hero .swiper-button-prev::after,
+    #hero .swiper-button-next::after {
+      font-size: 14px;
+      font-weight: 900;
+      color: white;
+    }
+
+    #hero .swiper-pagination {
+      bottom: 32px;
+      z-index: 10;
+    }
+
+    #hero .swiper-pagination-bullet {
+      background: rgba(255,255,255,0.5);
+      opacity: 1;
+      width: 8px;
+      height: 8px;
+      transition: var(--transition);
+    }
+
+    #hero .swiper-pagination-bullet-active {
+      background: var(--accent-light);
+      width: 28px;
+      border-radius: 4px;
+    }
+
+    
+    /* Stats strip */
+    .hero-stats-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      z-index: 5;
+      background: rgba(5, 18, 40, 0.85);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 18px 28px;
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+    }
+
+    .hero-stat-item {
+      text-align: center;
+    }
+
+    .hero-stat-num {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 90px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      animation: bounce 2s infinite;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    .hero-scroll span {
+      color: rgba(255, 255, 255, 0.45);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .hero-scroll i {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 18px;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @media (max-width: 900px) {
+      .hero-float-card { display: none; }
+      .hero-stats-strip { gap: 28px; padding: 14px 16px; }
+      .hero-stat-num { font-size: 22px; }
+    }
+
+    @media (max-width: 500px) {
+      .hero-stats-strip { gap: 16px; }
+    }
+
+    /* ─── BUTTONS ─── */
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: var(--white);
+      padding: 14px 30px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(32, 232, 215, 0.35);
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: var(--white);
+      padding: 12px 26px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-light);
+      color: var(--accent-light);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    /* ─── SECTION COMMON ─── */
+    section {
+      padding: var(--section-pad);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: '';
+      width: 30px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 4vw, 46px);
+      color: var(--primary-dark);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      font-size: 16px;
+      color: var(--text-light);
+      max-width: 560px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* ─── ABOUT ─── */
+    #about {
+      background: var(--off-white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-image-wrap {
+      position: relative;
+    }
+
+    .about-image-main {
+      width: 100%;
+      height: 460px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .about-image-main i {
+      font-size: 100px;
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+    .about-image-card {
+      position: absolute;
+      bottom: -24px;
+      left: -24px;
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      border-left: 4px solid var(--accent);
+    }
+
+    .about-image-card-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+    }
+
+    .about-image-card strong {
+      display: block;
+      font-size: 22px;
+      font-family: var(--font-display);
+      color: var(--primary);
+    }
+
+    .about-image-card span {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    .about-text h2 {
+      font-family: var(--font-display);
+      font-size: 38px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .about-text h2 span {
+      color: var(--accent);
+    }
+
+    .about-text p {
+      color: var(--text-light);
+      line-height: 1.85;
+      font-size: 15.5px;
+      margin-bottom: 20px;
+    }
+
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .about-feature {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .about-feature i {
+      color: var(--teal);
+      font-size: 13px;
+    }
+
+    /* ─── VISION MISSION ─── */
+    #vision {
+      background: var(--white);
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+
+    .vm-card {
+      padding: 44px 40px;
+      border-radius: var(--radius-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vm-card.vision {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+    }
+
+    .vm-card.mission {
+      background: linear-gradient(135deg, var(--teal), #0f5e56);
+      color: white;
+    }
+
+    .vm-card-icon {
+      width: 64px;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      margin-bottom: 24px;
+    }
+
+    .vm-card h3 {
+      font-family: var(--font-display);
+      font-size: 28px;
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .vm-card p {
+      line-height: 1.8;
+      opacity: 0.88;
+      font-size: 15px;
+    }
+
+    .vm-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px;
+      right: -40px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .vm-values {
+      margin-top: 32px;
+    }
+
+    .vm-value-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 20px 24px;
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      border-left: 4px solid var(--accent);
+      margin-bottom: 14px;
+      transition: var(--transition);
+    }
+
+    .vm-value-item:hover {
+      transform: translateX(6px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vm-value-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .vm-value-item h4 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .vm-value-item p {
+      font-size: 13px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* ─── LEADERSHIP ─── */
+    #leadership {
+      background: var(--primary-dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #leadership::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 20% 50%, rgba(26, 143, 133, 0.12) 0%, transparent 55%),
+        radial-gradient(circle at 80% 20%, rgba(232, 160, 32, 0.08) 0%, transparent 45%);
+    }
+
+    #leadership .section-eyebrow {
+      color: var(--accent-light);
+    }
+
+    #leadership .section-eyebrow::before,
+    #leadership .section-eyebrow::after {
+      background: var(--accent-light);
+    }
+
+    #leadership .section-title {
+      color: var(--white);
+    }
+
+    #leadership .section-desc {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .leader-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: var(--transition);
+      position: relative;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .leader-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(232, 160, 32, 0.35);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(232, 160, 32, 0.15);
+    }
+
+    /* Photo panel */
+    .lc-photo {
+      position: relative;
+      overflow: hidden;
+      height: 230px;
+      flex-shrink: 0;
+    }
+
+    .lc-photo-bg {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .lc-photo-pattern {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(45deg,
+          rgba(255, 255, 255, 0.03) 0px, rgba(255, 255, 255, 0.03) 1px,
+          transparent 1px, transparent 12px);
+    }
+
+    .lc-initials-ring {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .lc-initials-ring::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+    }
+
+    .lc-initials {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .lc-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      color: var(--white);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 30px;
+    }
+
+    .lc-quote-icon {
+      position: absolute;
+      bottom: 10px;
+      right: 16px;
+      font-size: 52px;
+      color: rgba(255, 255, 255, 0.07);
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+
+    /* Info panel */
+    .lc-info {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .lc-role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(232, 160, 32, 0.12);
+      border: 1px solid rgba(232, 160, 32, 0.25);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 30px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .lc-role-tag i {
+      font-size: 10px;
+    }
+
+    .lc-name {
+      font-family: var(--font-display);
+      font-size: 21px;
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .lc-qual {
+      font-size: 12.5px;
+      color: var(--teal-light);
+      font-weight: 500;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lc-qual i {
+      font-size: 11px;
+    }
+
+    .lc-divider {
+      width: 36px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      margin-bottom: 16px;
+      border-radius: 2px;
+    }
+
+    .lc-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.62);
+      line-height: 1.8;
+      margin-bottom: 20px;
+      flex: 1;
+    }
+
+    .lc-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    .lc-tag {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lc-tag i {
+      font-size: 10px;
+      color: var(--teal-light);
+    }
+
+    /* Featured leader card — spans full width */
+    .leader-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: linear-gradient(135deg, rgba(232, 160, 32, 0.06) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+
+    .leader-card.featured .lc-photo {
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .leader-card.featured .lc-info {
+      padding: 34px 36px;
+    }
+
+    .leader-card.featured .lc-name {
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .leader-card.featured .lc-desc {
+      font-size: 14.5px;
+      line-height: 1.85;
+    }
+
+    /* Chairman badge background */
+    .lc-badge {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    }
+
+    /* Stats row inside featured card */
+    .lc-stats {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 22px;
+      padding: 18px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .lc-stat {
+      text-align: center;
+      flex: 1;
+    }
+
+    .lc-stat-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent-light);
+      line-height: 1;
+    }
+
+    .lc-stat-label {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.5);
+      margin-top: 5px;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+    }
+
+    /* Award highlight */
+    .lc-award {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      transition: var(--transition);
+    }
+
+    .lc-award:hover {
+      background: rgba(232, 160, 32, 0.14);
+      transform: translateX(4px);
+    }
+
+    .lc-award-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 16px;
+      box-shadow: 0 4px 14px rgba(32, 232, 205, 0.3);
+    }
+
+    .lc-award-text strong {
+      display: block;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    .lc-award-text span {
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.5);
+      font-weight: 400;
+    }
+
+    @media (max-width: 900px) {
+      .leadership-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .leader-card.featured {
+        grid-template-columns: 1fr;
+      }
+
+      .leader-card.featured .lc-photo {
+        min-height: 230px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .leadership-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lc-stats {
+        gap: 16px;
+      }
+
+      .lc-stat-num {
+        font-size: 22px;
+      }
+    }
+
+    /* ─── PROGRAMS ─── */
+    #programs {
+      background: linear-gradient(160deg, #f0f5ff 0%, #ffffff 50%, #f4f9f8 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #programs::before {
+      content: '';
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(26, 74, 107, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .program-card {
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(26, 74, 107, 0.08);
+      border: 1px solid rgba(26, 74, 107, 0.08);
+      transition: var(--transition);
+      position: relative;
+      background: white;
+    }
+
+    .program-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(26, 74, 107, 0.18);
+    }
+
+    /* top accent strip */
+    .program-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      border-radius: 24px 24px 0 0;
+    }
+
+    .program-card.ug-card::before { background: linear-gradient(90deg, #1a4a6b, #2a6496, #3a8fc0); }
+    .program-card.pg-card::before { background: linear-gradient(90deg, #1a8f85, #22b2a6, #3dd5c8); }
+    .program-card.cert-card::before { background: linear-gradient(90deg, #c47d10, #e8a020, #f5c55a); }
+
+    .program-header {
+      padding: 36px 30px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .program-header.ug { background: linear-gradient(135deg, #e8f1f8 0%, #f0f6fc 100%); }
+    .program-header.pg { background: linear-gradient(135deg, #e5f5f4 0%, #f0faf9 100%); }
+    .program-header.cert { background: linear-gradient(135deg, #fdf3e3 0%, #fef9f0 100%); }
+
+    .program-icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: white;
+      margin-bottom: 18px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+    }
+
+    .ug .program-icon-wrap { background: linear-gradient(135deg, #1a4a6b, #2a6496); }
+    .pg .program-icon-wrap { background: linear-gradient(135deg, #1a8f85, #0f5e56); }
+    .cert .program-icon-wrap { background: linear-gradient(135deg, #c47d10, #e8a020); }
+
+    .program-header h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .ug h3 { color: #1a4a6b; }
+    .pg h3 { color: #0f5e56; }
+    .cert h3 { color: #8b4a0a; }
+
+    .program-header p {
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .ug p { color: rgba(26, 74, 107, 0.6); }
+    .pg p { color: rgba(15, 94, 86, 0.6); }
+    .cert p { color: rgba(139, 74, 10, 0.6); }
+
+    .program-header::after {
+      content: '';
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+
+    .ug.program-header::after { background: #1a4a6b; }
+    .pg.program-header::after { background: #1a8f85; }
+    .cert.program-header::after { background: #c47d10; }
+
+    .program-body {
+      padding: 26px 30px 30px;
+      background: white;
+    }
+
+    .program-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .program-badge-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 30px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .ug-badge { background: rgba(26, 74, 107, 0.08); color: #1a4a6b; border: 1px solid rgba(26, 74, 107, 0.15); }
+    .pg-badge { background: rgba(26, 143, 133, 0.08); color: #0f5e56; border: 1px solid rgba(26, 143, 133, 0.15); }
+    .cert-badge { background: rgba(196, 125, 16, 0.08); color: #8b4a0a; border: 1px solid rgba(196, 125, 16, 0.15); }
+
+    .program-courses {
+      list-style: none;
+    }
+
+    .program-courses li {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(26, 74, 107, 0.1);
+      font-size: 13.5px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .program-courses li:hover {
+      color: var(--primary);
+      padding-left: 4px;
+    }
+
+    .program-courses li .course-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .ug-card .course-dot { background: #1a4a6b; }
+    .pg-card .course-dot { background: #1a8f85; }
+    .cert-card .course-dot { background: #c47d10; }
+
+    .program-courses li:last-child {
+      border-bottom: none;
+    }
+
+    .program-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: var(--transition);
+      border: 2px solid;
+    }
+
+    .ug-cta { color: #1a4a6b; border-color: #1a4a6b; }
+    .ug-cta:hover { background: #1a4a6b; color: white; }
+    .pg-cta { color: #0f5e56; border-color: #0f5e56; }
+    .pg-cta:hover { background: #0f5e56; color: white; }
+    .cert-cta { color: #8b4a0a; border-color: #c47d10; }
+    .cert-cta:hover { background: #c47d10; color: white; }
+
+    /* ─── WHY CHOOSE US ─── */
+    #why {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, #0f2d45 50%, #1a4a6b 100%);
+    }
+
+    #why .section-title {
+      color: var(--white);
+    }
+
+    #why .section-desc {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    #why .section-eyebrow {
+      color: var(--accent-light);
+    }
+
+    #why .section-eyebrow::before,
+    #why .section-eyebrow::after {
+      background: var(--accent-light);
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      text-align: center;
+      transition: var(--transition);
+      backdrop-filter: blur(10px);
+    }
+
+    .why-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-6px);
+      border-color: rgba(232, 160, 32, 0.3);
+    }
+
+    .why-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      color: white;
+      box-shadow: 0 6px 20px rgba(142, 191, 197, 0.3);
+    }
+
+    .why-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: white;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .why-desc {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.7;
+    }
+
+    /* ─── ACCREDITATIONS ─── */
+    #accreditations {
+      background: var(--off-white);
+    }
+
+    .accred-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 50px;
+    }
+
+    .accred-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+
+    .accred-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .accred-logo {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 24px;
+    }
+
+    .accred-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    .accred-desc {
+      font-size: 12.5px;
+      color: var(--gray);
+    }
+
+    .partner-logos {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .partner-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .partner-circle {
+      width: 80px;
+      height: 80px;
+      background: var(--white);
+      border-radius: 50%;
+      border: 2px solid var(--light-gray);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .partner-label {
+      font-size: 11px;
+      color: var(--gray);
+      font-weight: 600;
+      text-align: center;
+      max-width: 80px;
+    }
+
+    /* ─── ACHIEVEMENTS ─── */
+    #achievements {
+      background: var(--white);
+    }
+
+    .achieve-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .achieve-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 28px;
+      background: var(--off-white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--light-gray);
+      transition: var(--transition);
+    }
+
+    .achieve-card:hover {
+      transform: translateX(6px);
+      border-left: 4px solid var(--accent);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .achieve-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .achieve-content h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .achieve-content p {
+      font-size: 13.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    .achieve-year {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 6px;
+      background: rgba(232, 160, 32, 0.1);
+      padding: 2px 10px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--light-gray);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 50px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-cell {
+      background: var(--white);
+      padding: 32px 20px;
+      text-align: center;
+    }
+
+    .stat-cell-num {
+      font-family: var(--font-display);
+      font-size: 40px;
+      color: var(--primary);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-cell-num span {
+      color: var(--accent);
+    }
+
+    .stat-cell-label {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* ─── TESTIMONIALS ─── */
+    #testimonials {
+      background: var(--off-white);
+    }
+
+    /* ─── SWIPER OVERRIDES ─── */
+    .testimonials-swiper {
+      padding-bottom: 80px !important;
+      padding-left: 4px !important;
+      padding-right: 4px !important;
+    }
+
+    .testimonials-swiper .swiper-slide {
+      height: auto;
+    }
+
+    /* Pagination row — sits above the arrow row */
+    .testimonials-swiper .swiper-pagination {
+      bottom: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .testimonials-swiper .swiper-pagination-bullet {
+      background: var(--primary);
+      opacity: 0.3;
+      width: 8px;
+      height: 8px;
+      margin: 0 !important;
+      transition: var(--transition);
+    }
+
+    .testimonials-swiper .swiper-pagination-bullet-active {
+      background: var(--accent);
+      opacity: 1;
+      width: 24px;
+      border-radius: 4px;
+    }
+
+    /* Arrow row — sits at the very bottom */
+    .testimonials-swiper .swiper-button-prev,
+    .testimonials-swiper .swiper-button-next {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      border-radius: 50%;
+      box-shadow: var(--shadow-md);
+      top: 35%;
+      /*bottom: 0; */
+      margin-top: 0;
+    }
+
+    /* .testimonials-swiper .swiper-button-prev {
+      left: calc(50% - 52px);
+    }
+
+    .testimonials-swiper .swiper-button-next {
+      right: calc(50% - 52px);
+    } */
+
+    .testimonials-swiper .swiper-button-prev::after,
+    .testimonials-swiper .swiper-button-next::after {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--white);
+    }
+
+    .testi-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid var(--light-gray);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .testi-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .testi-quote {
+      font-size: 50px;
+      color: var(--accent);
+      line-height: 0.8;
+      font-family: Georgia, serif;
+      margin-bottom: 16px;
+    }
+
+    .testi-text {
+      font-size: 15px;
+      color: var(--text-light);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testi-stars {
+      color: var(--accent);
+      font-size: 14px;
+      margin-bottom: 16px;
+    }
+
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testi-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 700;
+      font-family: var(--font-display);
+      font-size: 16px;
+    }
+
+    .testi-name {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 14px;
+    }
+
+    .testi-role {
+      font-size: 12px;
+      color: var(--gray);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact {
+      background: linear-gradient(135deg, #0a1a2f, #0f2d45, #1a4a6b);
+    }
+
+    #contact .section-title {
+      color: white;
+    }
+
+    #contact .section-desc {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    #contact .section-eyebrow {
+      color: var(--accent-light);
+    }
+
+    #contact .section-eyebrow::before,
+    #contact .section-eyebrow::after {
+      background: var(--accent-light);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .contact-info {
+      color: white;
+    }
+
+    .contact-info h3 {
+      font-family: var(--font-display);
+      font-size: 26px;
+      margin-bottom: 28px;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .contact-item-icon {
+      width: 46px;
+      height: 46px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-light);
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .contact-item strong {
+      display: block;
+      color: var(--accent-light);
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .contact-item p {
+      color: rgba(255, 255, 255, 0.75);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .contact-form-card {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+    }
+
+    .contact-form-card h3 {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: white;
+      margin-bottom: 28px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: white;
+      font-family: var(--font-body);
+      font-size: 14px;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .form-group select option {
+      background: var(--primary-dark);
+      color: white;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 15px;
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(232, 160, 32, 0.4);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #050d18;
+      color: rgba(255, 255, 255, 0.65);
+      padding: 60px 0 24px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand p {
+      font-size: 14px;
+      line-height: 1.8;
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-social a {
+      width: 36px;
+      height: 36px;
+      background: rgba(255, 255, 255, 0.07);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.6);
+      transition: var(--transition);
+      font-size: 14px;
+    }
+
+    .footer-social a:hover {
+      background: var(--accent);
+      color: white;
+    }
+
+    .footer-col h4 {
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+    }
+
+    .footer-col ul li {
+      margin-bottom: 10px;
+    }
+
+    .footer-col ul li a {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 13.5px;
+      text-decoration: none;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .footer-col ul li a i {
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    .footer-col ul li a:hover {
+      color: var(--accent-light);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      color: rgba(255, 255, 255, 0.4);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-bottom-links a:hover {
+      color: var(--accent-light);
+    }
+
+    /* ─── MOBILE MENU ─── */
+    /* ─── OFFCANVAS ─── */
+    .offcanvas-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 1100;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .offcanvas-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .offcanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 300px;
+      max-width: 88vw;
+      height: 100vh;
+      background: #0a1a2f;
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow: hidden;
+    }
+
+    .offcanvas.open {
+      transform: translateX(0);
+    }
+
+    /* Header */
+    .offcanvas-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .offcanvas-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .offcanvas-logo-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .offcanvas-logo-name {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+    }
+
+    .offcanvas-logo-sub {
+      font-size: 9px;
+      color: var(--accent-light);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .offcanvas-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      flex-shrink: 0;
+    }
+
+    .offcanvas-close:hover {
+      background: rgba(255, 255, 255, 0.14);
+      color: white;
+    }
+
+    /* Body / nav list */
+    .offcanvas-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 0 20px;
+    }
+
+    .offcanvas-body::-webkit-scrollbar { width: 4px; }
+    .offcanvas-body::-webkit-scrollbar-track { background: transparent; }
+    .offcanvas-body::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+
+    .offcanvas-nav {
+      list-style: none;
+    }
+
+    .offcanvas-nav > li > a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      color: rgba(255, 255, 255, 0.85);
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      transition: var(--transition);
+    }
+
+    .offcanvas-nav > li > a:hover {
+      color: var(--accent-light);
+      background: rgba(255, 255, 255, 0.04);
+      padding-left: 28px;
+    }
+
+    .offcanvas-nav > li > a .oc-chevron {
+      font-size: 10px;
+      transition: transform 0.3s ease;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .offcanvas-nav > li.sub-open > a .oc-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-light);
+    }
+
+    /* Sub menu */
+    .offcanvas-sub {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      background: rgba(0, 0, 0, 0.25);
+    }
+
+    .offcanvas-sub.open {
+      max-height: 400px;
+    }
+
+    .offcanvas-sub a {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 22px 10px 36px;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 13px;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      transition: var(--transition);
+    }
+
+    .offcanvas-sub a::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.6;
+      flex-shrink: 0;
+    }
+
+    .offcanvas-sub a:hover {
+      color: var(--accent-light);
+      padding-left: 40px;
+    }
+
+    .offcanvas-sub a:hover::before {
+      opacity: 1;
+    }
+
+    /* Footer CTA inside offcanvas */
+    .offcanvas-footer {
+      padding: 18px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-shrink: 0;
+    }
+
+    .offcanvas-footer a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: white;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 16px rgba(232, 160, 32, 0.35);
+      transition: var(--transition);
+    }
+
+    .offcanvas-footer a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(232, 160, 32, 0.45);
+    }
+
+    /* Hide old mobile-menu remnant */
+    .mobile-menu { display: none !important; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .accred-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      :root {
+        --section-pad: 72px 0;
+      }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .hero-card {
+        max-width: 480px;
+      }
+
+      .about-grid,
+      .vm-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .leadership-grid,
+      .programs-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-menu {
+        display: none;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .achieve-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats {
+        gap: 24px;
+        flex-wrap: wrap;
+      }
+
+      .leadership-grid,
+      .programs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .accred-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .about-features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 {
+      transition-delay: 0.1s;
+    }
+
+    .reveal-delay-2 {
+      transition-delay: 0.2s;
+    }
+
+    .reveal-delay-3 {
+      transition-delay: 0.3s;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════ TOP BAR ═══ -->
+  <div id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:+914312456789" class="topbar-item">
+          <i class="fas fa-phone-alt"></i> +91 431 245 6789
+        </a>
+        <div class="topbar-divider"></div>
+        <a href="mailto:admissions@nightingalecollege.edu.in" class="topbar-item">
+          <i class="fas fa-envelope"></i> admissions@nightingalecollege.edu.in
+        </a>
+        <div class="topbar-divider"></div>
+        <span class="topbar-item">
+          <i class="fas fa-clock"></i> Mon – Sat: 9 AM – 5 PM
+        </span>
+      </div>
+      <div class="topbar-notice">
+        <i class="fas fa-circle"></i> Admissions Open 2024–25 — Apply Now
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+          <a href="#"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════ NAVBAR ═══ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon"><i class="fas fa-hospital-user"></i></div>
+        <div class="nav-logo-text">
+          <span class="nav-logo-name">SRM College</span>
+          <span class="nav-logo-sub">of Nursing Excellence</span>
+        </div>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="#hero">Home</a></li>
+        <li>
+          <a href="#">Administration <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-comment-dots"></i> Chairman's Message</a>
+            <a href="#"><i class="fas fa-user-tie"></i> Principal's Message</a>
+            <a href="#"><i class="fas fa-users"></i> Governing Body</a>
+            <a href="#"><i class="fas fa-sitemap"></i> Organizational Structure</a>
+          </div>
+        </li>
+        <li>
+          <a href="#programs">Academics <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#programs"><i class="fas fa-graduation-cap"></i> Programs Offered</a>
+            <a href="#"><i class="fas fa-flask"></i> Departments</a>
+            <a href="#"><i class="fas fa-calendar-alt"></i> Academic Calendar</a>
+            <a href="#"><i class="fas fa-clipboard-check"></i> Examination Cell</a>
+            <a href="#"><i class="fas fa-hospital"></i> Clinical Training</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Facilities <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-microscope"></i> Laboratories</a>
+            <a href="#"><i class="fas fa-book"></i> Library</a>
+            <a href="#"><i class="fas fa-home"></i> Hostel</a>
+            <a href="#"><i class="fas fa-bus"></i> Transport</a>
+            <a href="#"><i class="fas fa-futbol"></i> Sports & Recreation</a>
+            <a href="#"><i class="fas fa-chalkboard-teacher"></i> Smart Classrooms</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Research <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-atom"></i> Research Cell</a>
+            <a href="#"><i class="fas fa-file-alt"></i> Publications</a>
+            <a href="#"><i class="fas fa-project-diagram"></i> Research Projects</a>
+            <a href="#"><i class="fas fa-chalkboard"></i> Conferences & Workshops</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Committees <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-shield-alt"></i> Anti-Ragging Committee</a>
+            <a href="#"><i class="fas fa-balance-scale"></i> ICC</a>
+            <a href="#"><i class="fas fa-hand-holding-heart"></i> Grievance Committee</a>
+            <a href="#"><i class="fas fa-user-friends"></i> Student Welfare</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Placement <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-briefcase"></i> Placement Cell</a>
+            <a href="#"><i class="fas fa-chart-line"></i> Training & Development</a>
+            <a href="#"><i class="fas fa-chart-bar"></i> Placement Statistics</a>
+            <a href="#"><i class="fas fa-building"></i> Recruiters</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">Associations <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-user-nurse"></i> SNA</a>
+            <a href="#"><i class="fas fa-hands-helping"></i> NSS</a>
+            <a href="#"><i class="fas fa-music"></i> Cultural Club</a>
+            <a href="#"><i class="fas fa-running"></i> Sports Club</a>
+            <a href="#"><i class="fas fa-heart"></i> Community Outreach</a>
+          </div>
+        </li>
+        <li>
+          <a href="#">News & Events <i class="fas fa-chevron-down"></i></a>
+          <div class="dropdown">
+            <a href="#"><i class="fas fa-newspaper"></i> News</a>
+            <a href="#"><i class="fas fa-calendar-check"></i> Events</a>
+            <a href="#"><i class="fas fa-chalkboard"></i> Workshops</a>
+            <a href="#"><i class="fas fa-microphone"></i> Seminars</a>
+            <a href="#"><i class="fas fa-images"></i> Gallery</a>
+          </div>
+        </li>
+        <li>
+          <a href="#contact" class="nav-cta"><i class="fas fa-paper-plane"></i> Contact Us</a>
+        </li>
+      </ul>
+      <button class="nav-toggle" id="navToggle"><i class="fas fa-bars"></i></button>
+    </div>
+  </nav>
+
+  <!-- Offcanvas Backdrop -->
+  <div class="offcanvas-backdrop" id="ocBackdrop"></div>
+
+  <!-- Offcanvas Panel -->
+  <div class="offcanvas" id="offcanvas">
+    <div class="offcanvas-header">
+      <div class="offcanvas-logo">
+        <div class="offcanvas-logo-icon"><i class="fas fa-hospital-user"></i></div>
+        <div>
+          <div class="offcanvas-logo-name">Nightingale College</div>
+          <div class="offcanvas-logo-sub">of Nursing Excellence</div>
+        </div>
+      </div>
+      <button class="offcanvas-close" id="ocClose"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="offcanvas-body">
+      <ul class="offcanvas-nav">
+        <li><a href="#hero">Home</a></li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Administration <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">Chairman's Message</a>
+            <a href="#">Principal's Message</a>
+            <a href="#">Governing Body</a>
+            <a href="#">Organizational Structure</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Academics <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#programs">Programs Offered</a>
+            <a href="#">Departments</a>
+            <a href="#">Academic Calendar</a>
+            <a href="#">Examination Cell</a>
+            <a href="#">Clinical Training</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Facilities <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">Laboratories</a>
+            <a href="#">Library</a>
+            <a href="#">Hostel</a>
+            <a href="#">Transport</a>
+            <a href="#">Sports & Recreation</a>
+            <a href="#">Smart Classrooms</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Research <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">Research Cell</a>
+            <a href="#">Publications</a>
+            <a href="#">Research Projects</a>
+            <a href="#">Conferences & Workshops</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Committees <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">Anti-Ragging Committee</a>
+            <a href="#">ICC</a>
+            <a href="#">Grievance Committee</a>
+            <a href="#">Student Welfare</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Placement <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">Placement Cell</a>
+            <a href="#">Training & Development</a>
+            <a href="#">Placement Statistics</a>
+            <a href="#">Recruiters</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">Associations <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">SNA</a>
+            <a href="#">NSS</a>
+            <a href="#">Cultural Club</a>
+            <a href="#">Sports Club</a>
+            <a href="#">Community Outreach</a>
+          </div>
+        </li>
+        <li>
+          <a href="#" onclick="toggleOCSub(event, this)">News & Events <i class="fas fa-chevron-down oc-chevron"></i></a>
+          <div class="offcanvas-sub">
+            <a href="#">News</a>
+            <a href="#">Events</a>
+            <a href="#">Workshops</a>
+            <a href="#">Seminars</a>
+            <a href="#">Gallery</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="offcanvas-footer">
+      <a href="#contact"><i class="fas fa-paper-plane"></i> Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Legacy mobile-menu (hidden) -->
+  <div class="mobile-menu" id="mobileMenu"></div>
+
+  <!-- ═══════════════════════════════════════ HERO ═══ -->
+  <section id="hero">
+    <!-- Image Swiper -->
+    <div class="swiper hero-swiper">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <div class="hero-slide-img" style="background-image: url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=1600&q=80');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-slide-text">
+              <div class="hero-slide-tag"><i class="fas fa-award"></i> NAAC Accredited — Grade A</div>
+              <h1 class="hero-slide-title">
+                Shaping Tomorrow's
+                <em>Nursing Leaders</em>
+              </h1>
+              <p class="hero-slide-desc">A premier institution committed to excellence in nursing education, clinical training, and compassionate healthcare — nurturing skilled professionals who transform lives every day.</p>
+              <div class="hero-slide-btns">
+                <a href="#contact" class="btn-primary"><i class="fas fa-file-signature"></i> Apply for Admission</a>
+                <a href="#programs" class="btn-outline"><i class="fas fa-book-open"></i> Explore Programs</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <div class="hero-slide-img" style="background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=1600&q=80');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-slide-text">
+              <div class="hero-slide-tag"><i class="fas fa-hospital"></i> 500-Bed Teaching Hospital</div>
+              <h1 class="hero-slide-title">
+                World-Class
+                <em>Clinical Training</em>
+              </h1>
+              <p class="hero-slide-desc">Hands-on patient care experience from day one — in our own fully-equipped 500-bed teaching hospital with modern simulation labs and expert faculty.</p>
+              <div class="hero-slide-btns">
+                <a href="#programs" class="btn-primary"><i class="fas fa-graduation-cap"></i> View Programs</a>
+                <a href="#why" class="btn-outline"><i class="fas fa-star"></i> Why Choose Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <div class="hero-slide-img" style="background-image: url('https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=1600&q=80');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-slide-text">
+              <div class="hero-slide-tag"><i class="fas fa-globe"></i> International Opportunities</div>
+              <h1 class="hero-slide-title">
+                Global Careers in
+                <em>Healthcare</em>
+              </h1>
+              <p class="hero-slide-desc">Our 98% placement rate and partnerships with hospitals across UK, USA, UAE, Canada and Australia open international career doors for every graduate.</p>
+              <div class="hero-slide-btns">
+                <a href="#contact" class="btn-primary"><i class="fas fa-paper-plane"></i> Enquire Now</a>
+                <a href="#about" class="btn-outline"><i class="fas fa-info-circle"></i> About Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <div class="hero-slide-img" style="background-image: url('https://images.unsplash.com/photo-1582750433449-648ed127bb54?w=1600&q=80');"></div>
+          <div class="hero-slide-overlay"></div>
+          <div class="hero-slide-content">
+            <div class="hero-slide-text">
+              <div class="hero-slide-tag"><i class="fas fa-flask"></i> Research Excellence</div>
+              <h1 class="hero-slide-title">
+                Advance Through
+                <em>Research & Innovation</em>
+              </h1>
+              <p class="hero-slide-desc">From postgraduate specializations to pioneering research publications — we foster scientific thinking and evidence-based practice in every student.</p>
+              <div class="hero-slide-btns">
+                <a href="#programs" class="btn-primary"><i class="fas fa-microscope"></i> PG Programs</a>
+                <a href="#contact" class="btn-outline"><i class="fas fa-phone-alt"></i> Talk to Us</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Floating Quick Admissions Card -->
+      <!-- <div class="hero-float-card" id="heroFloatCard">
+        <div class="hero-float-card-title"><i class="fas fa-graduation-cap" style="color:var(--accent-light)"></i> Quick Admissions</div>
+        <div class="hero-card-item">
+          <div class="hero-card-icon"><i class="fas fa-user-nurse"></i></div>
+          <div class="hero-card-info"><strong>B.Sc Nursing (4 Years)</strong><span>Undergraduate Program</span></div>
+        </div>
+        <div class="hero-card-item">
+          <div class="hero-card-icon"><i class="fas fa-stethoscope"></i></div>
+          <div class="hero-card-info"><strong>M.Sc Nursing (2 Years)</strong><span>Postgraduate Program</span></div>
+        </div>
+        <div class="hero-card-item">
+          <div class="hero-card-icon"><i class="fas fa-heartbeat"></i></div>
+          <div class="hero-card-info"><strong>Post Basic B.Sc</strong><span>2-Year Lateral Entry</span></div>
+        </div>
+        <div class="hero-card-item">
+          <div class="hero-card-icon"><i class="fas fa-hospital"></i></div>
+          <div class="hero-card-info"><strong>GNM Program (3 Years)</strong><span>General Nursing & Midwifery</span></div>
+        </div>
+        <a href="#contact" class="btn-primary" style="display:flex;justify-content:center;margin-top:16px;font-size:13.5px;padding:12px 20px">
+          <i class="fas fa-arrow-right"></i> Enquire Now
+        </a>
+      </div> -->
+
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+      <div class="swiper-pagination"></div>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="hero-stats-strip">
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">28+</div>
+        <div class="hero-stat-label">Years of Excellence</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">5,000+</div>
+        <div class="hero-stat-label">Alumni Worldwide</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">98%</div>
+        <div class="hero-stat-label">Placement Rate</div>
+      </div>
+      <div class="hero-stat-item">
+        <div class="hero-stat-num">120+</div>
+        <div class="hero-stat-label">Faculty Experts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ABOUT ═══ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image-wrap reveal">
+          <div class="about-image-main">
+            <i class="fas fa-hospital-user"></i>
+            <div
+              style="position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,0.5));padding:28px;color:white">
+              <div style="font-family:var(--font-display);font-size:20px;font-weight:700">Established 1996</div>
+              <div style="font-size:13px;opacity:0.8;margin-top:4px">Tamil Nadu State Board Affiliated</div>
+            </div>
+          </div>
+          <div class="about-image-card">
+            <div class="about-image-card-icon"><i class="fas fa-trophy"></i></div>
+            <div>
+              <strong>Best Nursing College</strong>
+              <span>State Award 2023</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-1">
+          <div class="section-eyebrow">About The College</div>
+          <h2>Building <span>Compassionate</span> Healthcare Professionals</h2>
+          <p>Nightingale College of Nursing has been at the forefront of nursing education for nearly three decades.
+            Founded with a vision to create world-class nursing professionals, our institution blends rigorous academic
+            curriculum with hands-on clinical experience.</p>
+          <p>Affiliated with The Tamil Nadu Dr. M.G.R. Medical University and recognized by the Indian Nursing Council,
+            we are committed to the highest standards of nursing education, research, and professional practice.</p>
+          <div class="about-features">
+            <div class="about-feature"><i class="fas fa-check-circle"></i> INC Recognized</div>
+            <div class="about-feature"><i class="fas fa-check-circle"></i> NAAC Grade A</div>
+            <div class="about-feature"><i class="fas fa-check-circle"></i> 500-Bed Hospital</div>
+            <div class="about-feature"><i class="fas fa-check-circle"></i> Simulation Lab</div>
+            <div class="about-feature"><i class="fas fa-check-circle"></i> 120+ Faculty</div>
+            <div class="about-feature"><i class="fas fa-check-circle"></i> International Tie-ups</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ VISION & MISSION ═══ -->
+  <section id="vision">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Our Purpose</div>
+        <h2 class="section-title">Vision, Mission & Core Values</h2>
+        <p class="section-desc">Guided by a clear purpose to shape compassionate, competent, and ethical nursing
+          professionals.</p>
+      </div>
+      <div class="vm-grid" style="margin-bottom:40px">
+        <div class="vm-card vision reveal">
+          <div class="vm-card-icon"><i class="fas fa-eye"></i></div>
+          <h3>Our Vision</h3>
+          <p>To be a globally recognized centre of excellence in nursing education, producing highly skilled,
+            compassionate, and ethically grounded nursing professionals who contribute meaningfully to the healthcare
+            needs of society.</p>
+        </div>
+        <div class="vm-card mission reveal reveal-delay-1">
+          <div class="vm-card-icon"><i class="fas fa-bullseye"></i></div>
+          <h3>Our Mission</h3>
+          <p>To provide quality nursing education through a holistic curriculum integrating scientific knowledge,
+            clinical competence, and humanistic values — fostering critical thinking, lifelong learning, and a
+            commitment to evidence-based practice and community health.</p>
+        </div>
+      </div>
+      <div class="vm-values reveal">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px">
+          <div class="vm-value-item">
+            <div class="vm-value-icon"><i class="fas fa-heart"></i></div>
+            <div>
+              <h4>Compassion</h4>
+              <p>Treating every patient and student with empathy, dignity, and genuine care.</p>
+            </div>
+          </div>
+          <div class="vm-value-item">
+            <div class="vm-value-icon"><i class="fas fa-star"></i></div>
+            <div>
+              <h4>Excellence</h4>
+              <p>Upholding the highest standards in education, practice, and research.</p>
+            </div>
+          </div>
+          <div class="vm-value-item">
+            <div class="vm-value-icon"><i class="fas fa-balance-scale"></i></div>
+            <div>
+              <h4>Integrity</h4>
+              <p>Maintaining ethical conduct, honesty, and accountability in all actions.</p>
+            </div>
+          </div>
+          <div class="vm-value-item">
+            <div class="vm-value-icon"><i class="fas fa-lightbulb"></i></div>
+            <div>
+              <h4>Innovation</h4>
+              <p>Embracing new knowledge, technology, and creative approaches to nursing.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ LEADERSHIP ═══ -->
+  <section id="leadership">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Leadership</div>
+        <h2 class="section-title">Meet Our Leadership Team</h2>
+        <p class="section-desc">Experienced leaders dedicated to academic excellence and the future of healthcare
+          education.</p>
+      </div>
+      <div class="leadership-grid">
+
+        <!-- ── FEATURED: Chairman ── -->
+        <div class="leader-card featured reveal">
+          <div class="lc-photo">
+            <div class="lc-photo-bg" style="background:linear-gradient(145deg,#0f2d45,#1a4a6b,#2a6496)">
+              <div class="lc-photo-pattern"></div>
+              <div class="lc-initials-ring" style="border-color:rgba(245,197,90,0.4)">
+                <span class="lc-initials">RK</span>
+              </div>
+              <div class="lc-quote-icon">"</div>
+            </div>
+            <div class="lc-badge"><i class="fas fa-crown" style="margin-right:5px;font-size:9px"></i> Founder</div>
+          </div>
+          <div class="lc-info">
+            <div class="lc-role-tag"><i class="fas fa-user-shield"></i> Chairman & Founder</div>
+            <div class="lc-name">Dr. R. Krishnamurthy</div>
+            <div class="lc-qual"><i class="fas fa-graduation-cap"></i> M.B.B.S, M.D, D.H.A — Healthcare Administration
+            </div>
+            <div class="lc-divider"></div>
+            <p class="lc-desc">A visionary educationist and healthcare strategist with over 35 years of experience in
+              building world-class medical institutions. Under his leadership, Nightingale has grown from a single
+              program college to a nationally acclaimed centre of nursing excellence.</p>
+            <div class="lc-stats">
+              <div class="lc-stat">
+                <div class="lc-stat-num">35+</div>
+                <div class="lc-stat-label">Years Experience</div>
+              </div>
+              <div class="lc-stat">
+                <div class="lc-stat-num">4</div>
+                <div class="lc-stat-label">Institutions Founded</div>
+              </div>
+              <div class="lc-stat">
+                <div class="lc-stat-num">12</div>
+                <div class="lc-stat-label">National Awards</div>
+              </div>
+            </div>
+            <div class="lc-award">
+              <div class="lc-award-icon"><i class="fas fa-trophy"></i></div>
+              <div class="lc-award-text">
+                <strong>National Healthcare Leadership Award</strong>
+                <span>Indian Medical Association — 2021</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Principal ── -->
+        <div class="leader-card featured reveal reveal-delay-1">
+          <div class="lc-photo">
+            <div class="lc-photo-bg" style="background:linear-gradient(145deg,#085041,#0f6e56,#1a8f85)">
+              <div class="lc-photo-pattern"></div>
+              <div class="lc-initials-ring" style="border-color:rgba(34,178,166,0.4)">
+                <span class="lc-initials">SP</span>
+              </div>
+              <div class="lc-quote-icon">"</div>
+            </div>
+            <div class="lc-badge" style="background:linear-gradient(135deg,#1a8f85,#085041)"><i class="fas fa-star"
+                style="margin-right:5px;font-size:9px"></i> Principal</div>
+          </div>
+          <div class="lc-info">
+            <div class="lc-role-tag"
+              style="background:rgba(26,143,133,0.12);border-color:rgba(26,143,133,0.3);color:var(--teal-light)"><i
+                class="fas fa-user-nurse"></i> Principal</div>
+            <div class="lc-name">Dr. S. Priya</div>
+            <div class="lc-qual"><i class="fas fa-graduation-cap"></i> Ph.D (Nursing Sciences) — AIIMS Delhi</div>
+            <div class="lc-divider" style="background:linear-gradient(90deg,var(--teal-light),transparent)"></div>
+            <p class="lc-desc">20+ years of dedicated teaching and research. Renowned for her pioneering work in
+              evidence-based nursing practice and curriculum development in South India.</p>
+            <div class="lc-tags">
+              <div class="lc-tag"><i class="fas fa-file-alt"></i> 45+ Publications</div>
+              <div class="lc-tag"><i class="fas fa-flask"></i> Research Lead</div>
+              <div class="lc-tag"><i class="fas fa-globe"></i> International Speaker</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Vice Principal ── -->
+        <div class="leader-card featured reveal reveal-delay-2">
+          <div class="lc-photo">
+            <div class="lc-photo-bg" style="background:linear-gradient(145deg,#412402,#854f0b,#ba7517)">
+              <div class="lc-photo-pattern"></div>
+              <div class="lc-initials-ring" style="border-color:rgba(239,159,39,0.4)">
+                <span class="lc-initials">MA</span>
+              </div>
+              <div class="lc-quote-icon">"</div>
+            </div>
+            <div class="lc-badge" style="background:linear-gradient(135deg,#ba7517,#633806)"><i
+                class="fas fa-chalkboard-teacher" style="margin-right:5px;font-size:9px"></i> Vice Principal</div>
+          </div>
+          <div class="lc-info">
+            <div class="lc-role-tag"
+              style="background:rgba(186,117,23,0.12);border-color:rgba(186,117,23,0.3);color:#f5c55a"><i
+                class="fas fa-chalkboard-teacher"></i> Vice Principal — Academics</div>
+            <div class="lc-name">Prof. M. Arumugam</div>
+            <div class="lc-qual"><i class="fas fa-graduation-cap"></i> M.Sc (N), Ph.D — Clinical Simulation</div>
+            <div class="lc-divider" style="background:linear-gradient(90deg,#f5c55a,transparent)"></div>
+            <p class="lc-desc">Former Dean at JIPMER with deep expertise in competency-based education, clinical
+              simulation design, and interprofessional healthcare training.</p>
+            <div class="lc-tags">
+              <div class="lc-tag"><i class="fas fa-vr-cardboard"></i> Simulation Expert</div>
+              <div class="lc-tag"><i class="fas fa-sitemap"></i> Curriculum Design</div>
+              <div class="lc-tag"><i class="fas fa-hospital"></i> Ex-JIPMER Dean</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ PROGRAMS ═══ -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Programs Offered</div>
+        <h2 class="section-title">Nursing Education Programs</h2>
+        <p class="section-desc">Comprehensive programs designed to meet the demands of modern healthcare systems worldwide.</p>
+      </div>
+      <div class="programs-grid">
+
+        <!-- Undergraduate -->
+        <div class="program-card ug-card reveal">
+          <div class="program-header ug">
+            <div class="program-icon-wrap"><i class="fas fa-graduation-cap"></i></div>
+            <h3>Undergraduate Programs</h3>
+            <p>Foundational nursing degrees</p>
+          </div>
+          <div class="program-body">
+            <div class="program-badges">
+              <span class="program-badge-item ug-badge"><i class="fas fa-clock"></i> 4 Years</span>
+              <span class="program-badge-item ug-badge"><i class="fas fa-users"></i> 60 Seats/Batch</span>
+              <span class="program-badge-item ug-badge"><i class="fas fa-university"></i> TNDMGRU</span>
+            </div>
+            <ul class="program-courses">
+              <li><span class="course-dot"></span>B.Sc Nursing (4 Years)</li>
+              <li><span class="course-dot"></span>Post Basic B.Sc Nursing (2 Years)</li>
+              <li><span class="course-dot"></span>GNM — General Nursing & Midwifery</li>
+              <li><span class="course-dot"></span>ANM — Auxiliary Nursing & Midwifery</li>
+            </ul>
+            <a href="#contact" class="program-cta ug-cta"><i class="fas fa-arrow-right"></i> Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Postgraduate -->
+        <div class="program-card pg-card reveal reveal-delay-1">
+          <div class="program-header pg">
+            <div class="program-icon-wrap"><i class="fas fa-flask"></i></div>
+            <h3>Postgraduate Programs</h3>
+            <p>Advanced specialization degrees</p>
+          </div>
+          <div class="program-body">
+            <div class="program-badges">
+              <span class="program-badge-item pg-badge"><i class="fas fa-clock"></i> 2 Years</span>
+              <span class="program-badge-item pg-badge"><i class="fas fa-users"></i> 10 Seats/Spec.</span>
+              <span class="program-badge-item pg-badge"><i class="fas fa-certificate"></i> INC Recognized</span>
+            </div>
+            <ul class="program-courses">
+              <li><span class="course-dot"></span>M.Sc Nursing — Medical-Surgical</li>
+              <li><span class="course-dot"></span>M.Sc Nursing — Pediatric Nursing</li>
+              <li><span class="course-dot"></span>M.Sc Nursing — Obstetrics & Gynecology</li>
+              <li><span class="course-dot"></span>M.Sc Nursing — Community Health</li>
+              <li><span class="course-dot"></span>M.Sc Nursing — Psychiatric Nursing</li>
+            </ul>
+            <a href="#contact" class="program-cta pg-cta"><i class="fas fa-arrow-right"></i> Apply Now</a>
+          </div>
+        </div>
+
+        <!-- Certificate -->
+        <div class="program-card cert-card reveal reveal-delay-2">
+          <div class="program-header cert">
+            <div class="program-icon-wrap"><i class="fas fa-certificate"></i></div>
+            <h3>Certificate Programs</h3>
+            <p>Skill-based short courses</p>
+          </div>
+          <div class="program-body">
+            <div class="program-badges">
+              <span class="program-badge-item cert-badge"><i class="fas fa-clock"></i> 3–12 Months</span>
+              <span class="program-badge-item cert-badge"><i class="fas fa-users"></i> Flexible Intake</span>
+              <span class="program-badge-item cert-badge"><i class="fas fa-award"></i> Industry Cert.</span>
+            </div>
+            <ul class="program-courses">
+              <li><span class="course-dot"></span>Critical Care Nursing Certificate</li>
+              <li><span class="course-dot"></span>Operation Theatre Nursing</li>
+              <li><span class="course-dot"></span>Oncology Nursing</li>
+              <li><span class="course-dot"></span>Geriatric Care Nursing</li>
+              <li><span class="course-dot"></span>Neonatal Nursing Care</li>
+            </ul>
+            <a href="#contact" class="program-cta cert-cta"><i class="fas fa-arrow-right"></i> Apply Now</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ WHY CHOOSE US ═══ -->
+  <section id="why">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Why Choose Us</div>
+        <h2 class="section-title">The Nightingale Advantage</h2>
+        <p class="section-desc">What sets us apart from other nursing institutions and why thousands of students choose
+          us every year.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-hospital"></i></div>
+          <div class="why-title">500-Bed Teaching Hospital</div>
+          <p class="why-desc">Direct clinical training in our own hospital gives students unparalleled hands-on patient
+            care experience from day one.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon"><i class="fas fa-globe"></i></div>
+          <div class="why-title">Global Placement Network</div>
+          <p class="why-desc">Partnerships with hospitals in UK, USA, UAE, Canada, and Australia open international
+            career doors for our graduates.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon"><i class="fas fa-vr-cardboard"></i></div>
+          <div class="why-title">Advanced Simulation Lab</div>
+          <p class="why-desc">State-of-the-art patient simulation mannequins and virtual reality labs for realistic
+            clinical skill training.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+          <div class="why-title">Expert Faculty</div>
+          <p class="why-desc">120+ Ph.D qualified faculty with clinical expertise, research publications, and
+            international academic exposure.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon"><i class="fas fa-medal"></i></div>
+          <div class="why-title">NAAC Grade A Institution</div>
+          <p class="why-desc">Nationally accredited for academic quality, infrastructure, and student outcomes — a mark
+            of true excellence.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-1">
+          <div class="why-icon"><i class="fas fa-home"></i></div>
+          <div class="why-title">Safe Campus Living</div>
+          <p class="why-desc">Secure, comfortable, and fully equipped hostel facilities for outstation students with
+            24/7 security and medical care.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-2">
+          <div class="why-icon"><i class="fas fa-rupee-sign"></i></div>
+          <div class="why-title">Scholarship Support</div>
+          <p class="why-desc">Merit-based and need-based scholarships available. Government and management quota seats
+            with fee concessions.</p>
+        </div>
+        <div class="why-card reveal reveal-delay-3">
+          <div class="why-icon"><i class="fas fa-microscope"></i></div>
+          <div class="why-title">Active Research Culture</div>
+          <p class="why-desc">Dedicated research cell, funded projects, and international publications encourage a
+            culture of inquiry and discovery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ACCREDITATIONS ═══ -->
+  <section id="accreditations">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Accreditations & Affiliations</div>
+        <h2 class="section-title">Recognized by Leading Bodies</h2>
+        <p class="section-desc">Our credentials reflect our commitment to quality, compliance, and excellence in nursing
+          education.</p>
+      </div>
+      <div class="accred-grid">
+        <div class="accred-card reveal">
+          <div class="accred-logo"><i class="fas fa-award"></i></div>
+          <div class="accred-name">NAAC</div>
+          <div class="accred-desc">National Assessment & Accreditation Council — Grade A</div>
+        </div>
+        <div class="accred-card reveal reveal-delay-1">
+          <div class="accred-logo"><i class="fas fa-user-nurse"></i></div>
+          <div class="accred-name">INC</div>
+          <div class="accred-desc">Indian Nursing Council — Fully Recognized Institution</div>
+        </div>
+        <div class="accred-card reveal reveal-delay-2">
+          <div class="accred-logo"><i class="fas fa-university"></i></div>
+          <div class="accred-name">TNDMGRU</div>
+          <div class="accred-desc">Tamil Nadu Dr. MGR Medical University — Affiliated</div>
+        </div>
+        <div class="accred-card reveal reveal-delay-3">
+          <div class="accred-logo"><i class="fas fa-shield-alt"></i></div>
+          <div class="accred-name">TNMC</div>
+          <div class="accred-desc">Tamil Nadu Nurses & Midwives Council — Registered</div>
+        </div>
+      </div>
+      <div class="reveal" style="text-align:center;margin-top:20px">
+        <p
+          style="font-size:14px;color:var(--gray);margin-bottom:24px;font-weight:600;letter-spacing:1px;text-transform:uppercase">
+          Hospital & Clinical Training Partners</p>
+        <div class="partner-logos">
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-hospital"></i></div><span class="partner-label">AIIMS
+              Delhi</span>
+          </div>
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-clinic-medical"></i></div><span class="partner-label">CMC
+              Vellore</span>
+          </div>
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-heartbeat"></i></div><span class="partner-label">Apollo
+              Hospitals</span>
+          </div>
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-stethoscope"></i></div><span class="partner-label">JIPMER
+              Puducherry</span>
+          </div>
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-globe"></i></div><span class="partner-label">NHS UK</span>
+          </div>
+          <div class="partner-item">
+            <div class="partner-circle"><i class="fas fa-plane"></i></div><span class="partner-label">UAE
+              Hospitals</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ACHIEVEMENTS ═══ -->
+  <section id="achievements">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Student Achievements</div>
+        <h2 class="section-title">Our Students Excel Everywhere</h2>
+        <p class="section-desc">A culture of achievement that goes beyond the classroom — our students win at every
+          stage.</p>
+      </div>
+      <div class="stats-bar reveal">
+        <div class="stat-cell">
+          <div class="stat-cell-num">98<span>%</span></div>
+          <div class="stat-cell-label">Placement Rate</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-num">250<span>+</span></div>
+          <div class="stat-cell-label">Research Papers</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-num">45<span>+</span></div>
+          <div class="stat-cell-label">State Rank Holders</div>
+        </div>
+        <div class="stat-cell">
+          <div class="stat-cell-num">15<span>+</span></div>
+          <div class="stat-cell-label">International Placements</div>
+        </div>
+      </div>
+      <div class="achieve-grid">
+        <div class="achieve-card reveal">
+          <div class="achieve-icon"><i class="fas fa-trophy"></i></div>
+          <div class="achieve-content">
+            <h4>University Rank Holders — 3 State Toppers</h4>
+            <p>Three of our final year B.Sc Nursing students secured university-level ranks in the TNDMGRU examinations.
+            </p>
+            <span class="achieve-year">2023–24</span>
+          </div>
+        </div>
+        <div class="achieve-card reveal reveal-delay-1">
+          <div class="achieve-icon"><i class="fas fa-globe-asia"></i></div>
+          <div class="achieve-content">
+            <h4>International Nursing Olympiad — Gold Medal</h4>
+            <p>Team NightingaleNCN won the Gold Medal at the International Nursing Olympiad held in Singapore.</p>
+            <span class="achieve-year">2024</span>
+          </div>
+        </div>
+        <div class="achieve-card reveal reveal-delay-2">
+          <div class="achieve-icon"><i class="fas fa-file-medical"></i></div>
+          <div class="achieve-content">
+            <h4>Best Research Project Award — INC National Conference</h4>
+            <p>Our M.Sc Nursing students won Best Research Paper award at the Indian Nursing Council National Research
+              Conference.</p>
+            <span class="achieve-year">2023</span>
+          </div>
+        </div>
+        <div class="achieve-card reveal reveal-delay-3">
+          <div class="achieve-icon"><i class="fas fa-hands-helping"></i></div>
+          <div class="achieve-content">
+            <h4>NSS Best Unit Award — State Level</h4>
+            <p>Our NSS Unit was awarded the Best NSS Programme Award by the Government of Tamil Nadu for community
+              outreach activities.</p>
+            <span class="achieve-year">2023</span>
+          </div>
+        </div>
+        <div class="achieve-card reveal">
+          <div class="achieve-icon"><i class="fas fa-briefcase"></i></div>
+          <div class="achieve-content">
+            <h4>Mass Recruitment — NHS United Kingdom</h4>
+            <p>52 graduates from our 2024 batch were directly recruited by NHS partner hospitals across England and
+              Scotland.</p>
+            <span class="achieve-year">2024</span>
+          </div>
+        </div>
+        <div class="achieve-card reveal reveal-delay-1">
+          <div class="achieve-icon"><i class="fas fa-running"></i></div>
+          <div class="achieve-content">
+            <h4>State Sports Champions — Volleyball & Athletics</h4>
+            <p>Our student sports teams won gold in volleyball and three medals in state-level inter-nursing college
+              athletic championships.</p>
+            <span class="achieve-year">2023–24</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ TESTIMONIALS ═══ -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Testimonials</div>
+        <h2 class="section-title">What Our Students Say</h2>
+        <p class="section-desc">Hear from those who have walked the halls of Nightingale and gone on to build
+          extraordinary careers.</p>
+      </div>
+      <div class="swiper testimonials-swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="testi-card reveal">
+              <div class="testi-quote">"</div>
+              <p class="testi-text">The clinical training at Nightingale's own hospital was transformative. By the time I
+                graduated, I had real-world skills that most of my peers from other colleges didn't have. The faculty pushed
+                us to be our best every single day.</p>
+              <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <div class="testi-author">
+                <div class="testi-avatar">PL</div>
+                <div>
+                  <div class="testi-name">Preethi Lakshmi</div>
+                  <div class="testi-role">B.Sc Nursing 2021 — Now at Apollo Chennai</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card reveal">
+              <div class="testi-quote">"</div>
+              <p class="testi-text">Getting placed in the NHS UK was my dream, and Nightingale made it happen. The placement
+                cell, the IELTS coaching, and the international exposure they provided were second to none. I'm now a Staff
+                Nurse in London.</p>
+              <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <div class="testi-author">
+                <div class="testi-avatar">AR</div>
+                <div>
+                  <div class="testi-name">Arun Raghavan</div>
+                  <div class="testi-role">B.Sc Nursing 2022 — Staff Nurse, NHS London</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card reveal">
+              <div class="testi-quote">"</div>
+              <p class="testi-text">The M.Sc Nursing program gave me a deep academic foundation. My research guide supported
+                me to publish two papers before I even finished my degree. I recommend Nightingale to every nursing aspirant
+                I meet.</p>
+              <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                  class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+              <div class="testi-author">
+                <div class="testi-avatar">SM</div>
+                <div>
+                  <div class="testi-name">Dr. Sangeetha Murali</div>
+                  <div class="testi-role">M.Sc Nursing 2020 — Assistant Professor, SRM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card reveal">
+              <div class="testi-quote">"</div>
+              <p class="testi-text">From day one, the hostel, labs, and faculty support were outstanding. The simulation lab let us practice procedures repeatedly before entering a real ward. I cleared my NCLEX on the first attempt — Nightingale prepared me thoroughly.</p>
+              <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <div class="testi-author">
+                <div class="testi-avatar">KV</div>
+                <div>
+                  <div class="testi-name">Kavitha Venkatesh</div>
+                  <div class="testi-role">B.Sc Nursing 2023 — RN, Houston Methodist Hospital</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card reveal">
+              <div class="testi-quote">"</div>
+              <p class="testi-text">The community health postings changed how I see nursing entirely. Working in rural camps under faculty supervision gave me empathy and resilience no classroom could teach. Nightingale shaped me into a nurse who truly cares.</p>
+              <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+              <div class="testi-author">
+                <div class="testi-avatar">RP</div>
+                <div>
+                  <div class="testi-name">Ranjith Prabhu</div>
+                  <div class="testi-role">GNM 2022 — Community Health Officer, Tamil Nadu Govt.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ CONTACT ═══ -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">Contact & Admission</div>
+        <h2 class="section-title">Get In Touch With Us</h2>
+        <p class="section-desc">We're here to answer your questions and guide you through the admission process.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <h3>Contact Information</h3>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <strong>Address</strong>
+                <p>Nightingale College of Nursing<br>No. 45, Medical College Road, Trichy – 620 019<br>Tamil Nadu, India
+                </p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-phone-alt"></i></div>
+              <div>
+                <strong>Phone</strong>
+                <p>+91 431 245 6789 (General)<br>+91 98765 43210 (Admissions)</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <strong>Email</strong>
+                <p>admissions@nightingalecollege.edu.in<br>principal@nightingalecollege.edu.in</p>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <strong>Office Hours</strong>
+                <p>Monday – Saturday: 9:00 AM – 5:00 PM<br>Sunday: Closed</p>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:30px">
+            <a href="#"
+              style="width:42px;height:42px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:var(--transition)"
+              onmouseover="this.style.background='var(--accent)'"
+              onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"
+              style="width:42px;height:42px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:var(--transition)"
+              onmouseover="this.style.background='var(--accent)'"
+              onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-instagram"></i></a>
+            <a href="#"
+              style="width:42px;height:42px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:var(--transition)"
+              onmouseover="this.style.background='var(--accent)'"
+              onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-youtube"></i></a>
+            <a href="#"
+              style="width:42px;height:42px;background:rgba(255,255,255,0.1);border-radius:8px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.7);text-decoration:none;transition:var(--transition)"
+              onmouseover="this.style.background='var(--accent)'"
+              onmouseout="this.style.background='rgba(255,255,255,0.1)'"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="contact-form-card reveal reveal-delay-1">
+          <h3><i class="fas fa-file-signature" style="color:var(--accent-light);margin-right:10px"></i>Admission Enquiry
+            Form</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>First Name</label>
+              <input type="text" placeholder="Enter first name">
+            </div>
+            <div class="form-group">
+              <label>Last Name</label>
+              <input type="text" placeholder="Enter last name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="your@email.com">
+          </div>
+          <div class="form-group">
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="+91 00000 00000">
+          </div>
+          <div class="form-group">
+            <label>Program of Interest</label>
+            <select>
+              <option value="">Select a Program</option>
+              <option>B.Sc Nursing (4 Years)</option>
+              <option>M.Sc Nursing (2 Years)</option>
+              <option>Post Basic B.Sc Nursing</option>
+              <option>GNM Program</option>
+              <option>Certificate Courses</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message / Query</label>
+            <textarea placeholder="Tell us about your inquiry, background, or any questions you have..."></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm(this)">
+            <i class="fas fa-paper-plane"></i> Submit Enquiry
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER ═══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="text-decoration:none;display:inline-flex">
+            <div class="nav-logo-icon"><i class="fas fa-hospital-user"></i></div>
+            <div class="nav-logo-text">
+              <span class="nav-logo-name">Nightingale College</span>
+              <span class="nav-logo-sub">of Nursing Excellence</span>
+            </div>
+          </div>
+          <p>Dedicated to shaping compassionate, competent, and ethically grounded nursing professionals since 1996.
+            NAAC Grade A | INC Recognized.</p>
+          <div class="footer-social">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about"><i class="fas fa-chevron-right"></i> About College</a></li>
+            <li><a href="#programs"><i class="fas fa-chevron-right"></i> Programs Offered</a></li>
+            <li><a href="#why"><i class="fas fa-chevron-right"></i> Why Choose Us</a></li>
+            <li><a href="#leadership"><i class="fas fa-chevron-right"></i> Leadership</a></li>
+            <li><a href="#achievements"><i class="fas fa-chevron-right"></i> Achievements</a></li>
+            <li><a href="#contact"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Academics</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Academic Calendar</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Examination Cell</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Clinical Training</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Research Cell</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Publications</a></li>
+            <li><a href="#"><i class="fas fa-chevron-right"></i> Placement Cell</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact Info</h4>
+          <ul>
+            <li><a href="#"><i class="fas fa-map-marker-alt"></i> 45, Medical College Road, Trichy – 620 019</a></li>
+            <li><a href="tel:+914312456789"><i class="fas fa-phone-alt"></i> +91 431 245 6789</a></li>
+            <li><a href="mailto:admissions@nightingalecollege.edu.in"><i class="fas fa-envelope"></i>
+                admissions@nightingalecollege.edu.in</a></li>
+            <li><a href="#"><i class="fas fa-clock"></i> Mon – Sat: 9 AM – 5 PM</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2024 Nightingale College of Nursing. All rights reserved.</span>
+        <div class="footer-bottom-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+          <a href="#">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.5/swiper-bundle.min.js"></script>
+  <script>
+    // Hero Swiper
+    const heroSwiper = new Swiper('.hero-swiper', {
+      loop: true,
+      autoplay: {
+        delay: 5500,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      effect: 'fade',
+      fadeEffect: { crossFade: true },
+      speed: 900,
+      pagination: {
+        el: '#hero .swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        prevEl: '#hero .swiper-button-prev',
+        nextEl: '#hero .swiper-button-next',
+      },
+    });
+
+    // Show float card after load
+    setTimeout(() => {
+      const card = document.getElementById('heroFloatCard');
+      if (card) card.classList.add('visible');
+    }, 1000);
+
+    // Testimonials Swiper
+    new Swiper('.testimonials-swiper', {
+      slidesPerView: 1,
+      spaceBetween: 28,
+      loop: true,
+      autoplay: {
+        delay: 5000,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      pagination: {
+        el: '.testimonials-swiper .swiper-pagination',
+        clickable: true,
+      },
+      navigation: {
+        prevEl: '.testimonials-swiper .swiper-button-prev',
+        nextEl: '.testimonials-swiper .swiper-button-next',
+      },
+      breakpoints: {
+        640: { slidesPerView: 1 },
+        900: { slidesPerView: 2 },
+        1200: { slidesPerView: 3 },
+      },
+    });
+  </script>
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY > 50;
+      document.getElementById('navbar').classList.toggle('scrolled', scrolled);
+      const topbar = document.getElementById('topbar');
+      if (topbar) {
+        topbar.style.transform = scrolled ? 'translateY(-100%)' : 'translateY(0)';
+        topbar.style.transition = 'transform 0.3s ease';
+      }
+    });
+
+    // ── Offcanvas ──
+    const offcanvas   = document.getElementById('offcanvas');
+    const ocBackdrop  = document.getElementById('ocBackdrop');
+    const navToggle   = document.getElementById('navToggle');
+    const ocClose     = document.getElementById('ocClose');
+
+    function openOC() {
+      offcanvas.classList.add('open');
+      ocBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      navToggle.querySelector('i').className = 'fas fa-times';
+    }
+
+    function closeOC() {
+      offcanvas.classList.remove('open');
+      ocBackdrop.classList.remove('open');
+      document.body.style.overflow = '';
+      navToggle.querySelector('i').className = 'fas fa-bars';
+    }
+
+    navToggle.addEventListener('click', () => {
+      offcanvas.classList.contains('open') ? closeOC() : openOC();
+    });
+
+    ocClose.addEventListener('click', closeOC);
+    ocBackdrop.addEventListener('click', closeOC);
+
+    // Close on Escape key
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeOC(); });
+
+    // Offcanvas sub-menu accordion
+    function toggleOCSub(e, anchor) {
+      e.preventDefault();
+      const li  = anchor.closest('li');
+      const sub = li.querySelector('.offcanvas-sub');
+      const isOpen = sub.classList.contains('open');
+      // Close all others
+      document.querySelectorAll('.offcanvas-sub.open').forEach(s => {
+        s.classList.remove('open');
+        s.closest('li').classList.remove('sub-open');
+      });
+      if (!isOpen) {
+        sub.classList.add('open');
+        li.classList.add('sub-open');
+      }
+    }
+
+    // Legacy stub
+    function toggleMobileSub(e, id) { e.preventDefault(); }
+
+    // Reveal on scroll
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    // Form submit
+    function submitForm(btn) {
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-check-circle"></i> Enquiry Submitted! We will contact you shortly.';
+        btn.style.background = 'linear-gradient(135deg, #1a8f85, #0f5e56)';
+      }, 1800);
+    }
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); closeOC(); }
+      });
+    });
+  </script>
+</body>
+
+</html>
